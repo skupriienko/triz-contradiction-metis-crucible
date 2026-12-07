@@ -53,6 +53,7 @@ triz-contradiction-metis-crucible-mcp = "triz_contradiction_metis_crucible.mcp_s
 [project.urls]
 Homepage = "https://github.com/skupriienko/triz-contradiction-metis-crucible"
 Repository = "https://github.com/skupriienko/triz-contradiction-metis-crucible.git"
+Interactive_Lab = "https://skupriienko.github.io/triz-contradiction-metis-crucible/"
 Issues = "https://github.com/skupriienko/triz-contradiction-metis-crucible/issues"
 
 [tool.setuptools.packages.find]

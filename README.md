@@ -1,20 +1,73 @@
-# TRIZ Contradiction & Metis Crucible (`triz-contradiction-metis-crucible`)
+# triz-contradiction-metis-crucible
 
-[![OSS License](https://img.shields.io/static/v1?label=OSS%20License&message=Apache-2.0&color=blue)](LICENSE)
-[![Python](https://img.shields.io/static/v1?label=Python&message=3.11%2B&color=blue)](pyproject.toml)
+[![CI](https://github.com/skupriienko/triz-contradiction-metis-crucible/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/triz-contradiction-metis-crucible/actions/workflows/ci.yml) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)
 
-Zero-dependency TRIZ & BWI invention engine (**OSS Apache-2.0**) consolidating 4 core ideas:
+Zero-dependency Altshuller 39x39 TRIZ contradiction decoder, physical separation & IFR compiler, and MVE reducer.
 
-1. **Contradiction Decoder**: 39x39 Altshuller Technical Contradiction Matrix lookup across all 39 engineering parameters & 40 Inventive Principles, Physical Contradiction separation (`TIME`, `SPACE`, `SCALE`, `CONDITION`), and Ideal Final Result (**IFR**) compiler.
-2. **Metis Protocol Driver**: 5-stage BWI Manifesto protocol (`DECONSTRUCT` -> `CONTRADICTION` -> `IFR` -> `PRINCIPLES` -> `MVE`).
-3. **Embodiment Partner**: Greedy value/effort vertical-slice MVE reducer within a fixed effort budget.
-4. **Atlas Linker**: Principle-to-module traceability verifier detecting unlinked principles or uncovered modules.
+## Why It Exists & Architecture
+
+Engineering trade-offs often stall in compromise thinking instead of resolving underlying physical or technical contradictions. `triz-contradiction-metis-crucible` encodes the 39x39 Altshuller contradiction matrix, compiles Ideal Final Result (IFR) specifications, drives structured problem-solving protocols, and reduces designs to Minimum Viable Embodiments (MVE).
+
+### Module Layout
+
+- `triz.py` — 39x39 TRIZ contradiction decoder and 40 inventive principles lookup.
+- `ifr.py` — Physical separation and Ideal Final Result (IFR) compiler.
+- `metis.py` — Structured protocol driver and MVE reducer.
+- `atlas.py` — Principle cross-linking and atlas mapping.
+- `cli.py` & `mcp_server.py` — CLI (`decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`) and MCP server.
+
+## Installation
+
+```bash
+pip install "git+https://github.com/skupriienko/triz-contradiction-metis-crucible.git"
+```
 
 ## Quickstart
 
+### CLI
+
 ```bash
-triz-contradiction-metis-crucible selftest --json
-triz-contradiction-metis-crucible decode --improving 9 --worsening 27 --json
-triz-contradiction-metis-crucible version --json
-triz-contradiction-metis-crucible-mcp
+triz-contradiction-metis-crucible decode --improving 9 --worsening 2
+triz-contradiction-metis-crucible ifr --goal "Zero-latency validation"
+triz-contradiction-metis-crucible selftest
 ```
+
+Available CLI subcommands: `decode`, `ifr`, `metis`, `mve`, `atlas`, `selftest`, `version`.
+
+### Python API
+
+```python
+from triz_contradiction_metis_crucible.triz import decode_contradiction
+
+principles = decode_contradiction(improving=9, worsening=2)
+print(principles)
+```
+
+### MCP Server (Stdio JSON-RPC 2.0)
+
+```json
+{
+  "mcpServers": {
+    "triz-contradiction-metis-crucible": {
+      "command": "triz-contradiction-metis-crucible-mcp",
+      "args": []
+    }
+  }
+}
+```
+
+Exposed MCP tools: `triz_decode_contradiction`, `triz_compile_ifr`, `metis_drive_protocol`, `embodiment_reduce_mve`, `atlas_link_principles`.
+
+All MCP tools communicate over newline-delimited JSON-RPC 2.0 on `stdio` with deterministic outputs and zero external network calls.
+
+## Development & Verification
+
+```bash
+pytest -q
+```
+
+See [SECURITY.md](SECURITY.md) for vulnerability reporting.
+
+## License
+
+Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for details.

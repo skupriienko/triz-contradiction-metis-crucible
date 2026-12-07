@@ -14,3 +14,7 @@ coverage.xml
 *.db
 *.sqlite
 *.sqlite3
+
+target/
+rust/target/
+.env
