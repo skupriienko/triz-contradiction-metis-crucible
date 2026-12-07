@@ -1,0 +1,8 @@
+triz-contradiction-metis-crucible
+Copyright 2026 Serhii Kupriienko
+
+This product includes software developed for Altshuller TRIZ 39x39
+Technical & Physical Contradiction resolution, IFR compilation,
+Metis BWI protocol driving, MVE vertical-slice reduction, and Atlas linking.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).

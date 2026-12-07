@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "triz-contradiction-metis-crucible"
+version = "1.0.0"
+description = "Zero-dependency Altshuller 39x39 TRIZ Contradiction Decoder, Physical Separation & IFR Compiler, Metis BWI Protocol Driver, Embodiment MVE Reducer & Atlas Linker"
+readme = "README.md"
+authors = [
+  { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+keywords = [
+  "triz",
+  "altshuller",
+  "contradiction-matrix",
+  "ifr",
+  "metis",
+  "bwi",
+  "mve",
+  "mcp"
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Quality Assurance",
+  "Typing :: Typed"
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "pytest-cov>=5.0.0",
+  "ruff>=0.4.0",
+  "mypy>=1.10.0",
+  "build>=1.2.0"
+]
+
+[project.scripts]
+triz-contradiction-metis-crucible = "triz_contradiction_metis_crucible.cli:main"
+triz-contradiction-metis-crucible-mcp = "triz_contradiction_metis_crucible.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/skupriienko/triz-contradiction-metis-crucible"
+Repository = "https://github.com/skupriienko/triz-contradiction-metis-crucible.git"
+Issues = "https://github.com/skupriienko/triz-contradiction-metis-crucible/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+triz_contradiction_metis_crucible = ["py.typed"]
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-v --strict-markers"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "S"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
