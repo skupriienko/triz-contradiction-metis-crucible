@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from triz_contradiction_metis_crucible import reduce_to_mve, verify_atlas_links
+from triz_crucible import reduce_to_mve, verify_atlas_links
 
 
 def test_mutation_atlas_orphan_and_uncovered_flip_traceable() -> None:

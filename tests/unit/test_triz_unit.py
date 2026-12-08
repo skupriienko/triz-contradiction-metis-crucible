@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest
 
-from triz_contradiction_metis_crucible import (
+from triz_crucible import (
     TRIZ_39_PARAMETERS,
     TRIZ_40_PRINCIPLES,
     SeparationAxis,

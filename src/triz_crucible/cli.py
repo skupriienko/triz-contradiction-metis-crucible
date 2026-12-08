@@ -1,4 +1,4 @@
-"""CLI entrypoint for triz-contradiction-metis-crucible."""
+"""CLI entrypoint for triz-crucible."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import Any
 from .engine import compile_ifr, decode_contradiction, reduce_to_mve, run_metis_protocol, verify_atlas_links
 from .models import SeparationAxis
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 
 
 def _run_selftest() -> dict[str, Any]:
@@ -46,7 +46,7 @@ def _run_selftest() -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     """Run the TRIZ Contradiction & Metis Crucible CLI."""
     parser = argparse.ArgumentParser(
-        prog="triz-contradiction-metis-crucible",
+        prog="triz-crucible",
         description="TRIZ 39x39 Contradiction Decoder, IFR, Metis Protocol, MVE & Atlas Linker",
     )
     sub = parser.add_subparsers(dest="command", required=True)
@@ -107,7 +107,7 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(st, indent=2))
         return 0 if st["ok"] else 1
     if args.command == "version":
-        payload = {"name": "triz-contradiction-metis-crucible", "version": VERSION, "license": "Apache-2.0"}
+        payload = {"name": "triz-crucible", "version": VERSION, "license": "Apache-2.0"}
         print(json.dumps(payload, indent=2))
         return 0
     return 1

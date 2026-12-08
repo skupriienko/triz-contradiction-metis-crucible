@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from triz_contradiction_metis_crucible import compile_ifr, decode_contradiction, reduce_to_mve
+from triz_crucible import compile_ifr, decode_contradiction, reduce_to_mve
 
 
 def test_property_all_distinct_39x39_pairs_resolve_to_valid_principles() -> None:

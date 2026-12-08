@@ -3,9 +3,9 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "triz-contradiction-metis-crucible"
-version = "1.0.0"
-description = "Zero-dependency Altshuller 39x39 TRIZ Contradiction Decoder, Physical Separation & IFR Compiler, Metis BWI Protocol Driver, Embodiment MVE Reducer & Atlas Linker"
+name = "triz-crucible"
+version = "1.0.1"
+description = "Break engineering deadlocks where improving one metric degrades another: Altshuller 39x39 TRIZ contradiction resolver, Ideal Final Result (IFR) ideality scorer, 5-stage Metis protocol, MVE slicer, and Atlas traceability gate."
 readme = "README.md"
 authors = [
   { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
@@ -47,20 +47,20 @@ dev = [
 ]
 
 [project.scripts]
-triz-contradiction-metis-crucible = "triz_contradiction_metis_crucible.cli:main"
-triz-contradiction-metis-crucible-mcp = "triz_contradiction_metis_crucible.mcp_server:main"
+triz-crucible = "triz_crucible.cli:main"
+triz-crucible-mcp = "triz_crucible.mcp_server:main"
 
 [project.urls]
-Homepage = "https://github.com/skupriienko/triz-contradiction-metis-crucible"
-Repository = "https://github.com/skupriienko/triz-contradiction-metis-crucible.git"
-Interactive_Lab = "https://skupriienko.github.io/triz-contradiction-metis-crucible/"
-Issues = "https://github.com/skupriienko/triz-contradiction-metis-crucible/issues"
+Homepage = "https://github.com/skupriienko/triz-crucible"
+Repository = "https://github.com/skupriienko/triz-crucible.git"
+Interactive_Lab = "https://skupriienko.github.io/triz-crucible/"
+Issues = "https://github.com/skupriienko/triz-crucible/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-triz_contradiction_metis_crucible = ["py.typed"]
+triz_crucible = ["py.typed"]
 
 [tool.pytest.ini_options]
 minversion = "8.0"

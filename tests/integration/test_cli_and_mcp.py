@@ -6,8 +6,8 @@ import io
 import json
 from pathlib import Path
 
-from triz_contradiction_metis_crucible.cli import main as cli_main
-from triz_contradiction_metis_crucible.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
+from triz_crucible.cli import main as cli_main
+from triz_crucible.mcp_server import MCP_PROTOCOL_VERSION, serve_stdio
 
 
 def test_cli_end_to_end(tmp_path: Path, capsys: object) -> None:

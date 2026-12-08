@@ -1,4 +1,4 @@
-"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for triz-contradiction-metis-crucible."""
+"""MCP 2026-07-28 stdio JSON-RPC 2.0 server for triz-crucible."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from .models import SeparationAxis
 
 MCP_PROTOCOL_VERSION = "2026-07-28"
 MAX_MESSAGE_BYTES = 4 * 1024 * 1024  # 4 MiB stdio frame guard
-SERVER_NAME = "triz-contradiction-metis-crucible"
-SERVER_VERSION = "1.0.0"
+SERVER_NAME = "triz-crucible"
+SERVER_VERSION = "1.0.1"
 
 _TOOLS: list[dict[str, Any]] = [
     {
@@ -249,7 +249,7 @@ def serve_stdio(stdin: BinaryIO | None = None, stdout: BinaryIO | None = None) -
 
 
 def main(argv: list[str] | None = None) -> int:
-    """Entrypoint for triz-contradiction-metis-crucible-mcp."""
+    """Entrypoint for triz-crucible-mcp."""
     _ = argv
     return serve_stdio()
 

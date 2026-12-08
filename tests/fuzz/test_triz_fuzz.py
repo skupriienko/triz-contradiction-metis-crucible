@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import random
 
-from triz_contradiction_metis_crucible import decode_contradiction, reduce_to_mve
-from triz_contradiction_metis_crucible.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
-from triz_contradiction_metis_crucible.models import SeparationAxis
+from triz_crucible import decode_contradiction, reduce_to_mve
+from triz_crucible.mcp_server import MAX_MESSAGE_BYTES, handle_raw_line
+from triz_crucible.models import SeparationAxis
 
 
 def test_fuzz_triz_and_mve_never_crash() -> None:
